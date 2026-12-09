@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUCKBUX | Em atualização e manutenção</title>
+<meta name="description" content="O site da LUCKBUX está em atualização. Quem comprou pode resgatar o item por ticket no Discord.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/luckbux-logo.webp">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; padding: 24px;
+    background: #070707; color: #f2f2f2;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .card {
+    width: 100%; max-width: 440px; padding: 40px 32px; text-align: center;
+    background: #141414; border: 1px solid #262626; border-radius: 16px;
+  }
+  img { width: 96px; height: 96px; object-fit: contain; }
+  h1 { margin-top: 20px; font-size: 1.6rem; font-weight: 800; }
+  p { margin-top: 12px; color: #a3a3a3; line-height: 1.55; }
+  strong { color: #f2f2f2; }
+  a.btn {
+    display: block; margin-top: 28px; padding: 14px 20px; border-radius: 10px;
+    background: #e7be3d; color: #0a0a0a; font-weight: 800; text-decoration: none;
+    transition: background .15s, transform .15s;
+  }
+  a.btn:hover { background: #f2cd55; transform: translateY(-1px); }
+  .small { margin-top: 16px; font-size: .85rem; color: #737373; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <img src="/luckbux-logo.webp" alt="LUCKBUX">
+    <h1>Site em atualização e manutenção</h1>
+    <p>Estamos atualizando o site. Ele volta em breve.</p>
+    <p><strong>Já comprou com a gente?</strong> Abra um ticket de suporte no nosso Discord para resgatar o seu item.</p>
+    <p>As compras também continuam normalmente pelo Discord.</p>
+    <a class="btn" href="https://discord.gg/Whu5GWEyCY">Abrir ticket no Discord</a>
+    <p class="small" id="conta">Você será levado ao Discord em <span id="seg">8</span> segundos.</p>
+  </main>
+<script>
+  var s = 8, el = document.getElementById('seg');
+  var t = setInterval(function () {
+    s -= 1; el.textContent = s;
+    if (s <= 0) { clearInterval(t); location.href = 'https://discord.gg/Whu5GWEyCY'; }
+  }, 1000);
+</script>
+</body>
+</html>
